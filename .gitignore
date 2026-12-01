@@ -1,0 +1,16 @@
+# C compilation files
+*.o
+*.exe
+a.out
+gmon.out
+
+# LaTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.synctex.gz
+*.toc
