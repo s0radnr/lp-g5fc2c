@@ -3,7 +3,7 @@
 /* Funções do Vasco */
 
 /**
- * @brief Calcula o maior divisor comum (MDC) entre dois números inteiros.
+ * @brief Calcula o maior divisor comum (MDC) entre dois números inteiros (apenas necessária para a função calcularMDCseguidos).
  * @param a Primeiro número.
  * @param b Segundo número.
  * @return O MDC de a e b.
