@@ -44,10 +44,6 @@ int MDC2numeros(int a, int b){
 // Cálculo e apresentação do MDC de cada par de elementos consecutivos do vetor
 
 void calcularMDCseguidos(const int V[], int tamanho){
-	if (tamanho < 2){
-		printf("O vetor precisa de pelo menos 2 elementos para calcular MDC consecutivos.\n");
-		return;
-	}
 	for (int i = 0; i < tamanho - 1; i++){
 		int resultado = MDC2numeros(V[i], V[i+1]);
 		printf("MDC(%d, %d) = %d\n", V[i], V[i+1], resultado);
