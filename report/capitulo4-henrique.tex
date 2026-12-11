@@ -1,0 +1,56 @@
+\chapter{Execução / Desenvolvimento}
+
+\section{Introdução}
+
+Este capítulo descreve a implementação das funcionalidades atribuídas ao módulo de operações sobre o vetor de entrada. O programa recebe do utilizador um vetor com doze números inteiros, sendo cada valor limitado ao intervalo fechado entre $-7$ e $22$. Depois da leitura e validação dos dados, as operações são disponibilizadas através de um menu.
+
+A contribuição descrita neste capítulo abrange o cálculo do produto de todos os elementos, a seleção dos valores que ocupam posições múltiplas de três, a apresentação da ajuda do programa e o reconhecimento do argumento de linha de comandos \texttt{--help}. As interfaces destas operações são declaradas no ficheiro \texttt{functions-team-5.h} e as respetivas implementações encontram-se em \texttt{functions-team-5.c}.
+
+\section{Dependências}
+
+As funções implementadas recorrem à linguagem C e à biblioteca padrão. O ficheiro \texttt{functions-team-5.c} utiliza \texttt{stdio.h} para apresentar a informação de ajuda através de \texttt{printf} e \texttt{string.h} para comparar argumentos de linha de comandos com \texttt{strcmp}. Os protótipos e as constantes partilhadas são disponibilizados através do ficheiro de interface \texttt{functions-team-5.h}.
+
+A compilação do programa completo requer um compilador C compatível com a norma C99, como o GCC. A ligação com a biblioteca matemática (\texttt{-lm}) é necessária no programa global para a funcionalidade que calcula cossenos, embora as funções descritas neste capítulo não utilizem diretamente essa biblioteca.
+
+\section{Detalhes de Implementação}
+
+\subsection{Produto dos Elementos do Vetor}
+
+A função \texttt{calcular\_produto\_vetor} recebe o vetor e o respetivo tamanho. O cálculo começa com um acumulador inicializado a um, que é atualizado pela multiplicação sucessiva de cada elemento do vetor. O resultado é devolvido através do tipo \texttt{long long}, permitindo representar produtos de maior dimensão do que aqueles que caberiam num inteiro de 32 bits.
+
+A função verifica ainda se o apontador recebido é válido e se o tamanho é positivo. Quando os argumentos não satisfazem estas condições, devolve zero. Para a dimensão e o intervalo definidos na proposta de trabalho, o produto máximo em valor absoluto é limitado por $22^{12}$, valor que cabe no tipo \texttt{long long}.
+
+\subsection{Valores em Posições Múltiplas de Três}
+
+A função \texttt{obter\_valores\_posicoes\_multiplas\_tres} seleciona os elementos que se encontram nas posições três, seis, nove e doze do vetor. As posições são consideradas a partir de um, enquanto os índices de um vetor em C começam em zero. Por esse motivo, a seleção percorre os índices dois, cinco, oito e onze, avançando três posições em cada iteração.
+
+Os valores selecionados são copiados para um vetor de resultado fornecido pelo chamador. A função devolve também a quantidade de elementos copiados, permitindo ao programa principal apresentar apenas as posições efetivamente preenchidas. Para um vetor com doze elementos, são devolvidos quatro valores.
+
+\subsection{Ajuda do Programa}
+
+A função \texttt{mostrar\_ajuda} apresenta uma descrição do intervalo de entrada e das opções disponíveis no menu. A informação inclui as seis funcionalidades mínimas e as funcionalidades adicionais da versão mais elaborada, bem como a indicação de utilização do argumento \texttt{--help}.
+
+A mesma função pode ser chamada a partir da opção sete do menu interativo. Deste modo, a informação de ajuda é mantida num único ponto do código, evitando duplicar o texto apresentado em diferentes partes do programa.
+
+\subsection{Argumento de Linha de Comandos \texttt{--help}}
+
+A função \texttt{verificar\_argumento\_ajuda} recebe os parâmetros \texttt{argc} e \texttt{argv} da função principal. Percorre os argumentos a partir da posição um, uma vez que a posição zero contém o nome do executável, e compara cada argumento com a cadeia \texttt{--help}.
+
+A função devolve um quando encontra o argumento solicitado e zero quando este não foi fornecido ou quando a lista de argumentos não é válida. Na função principal, o resultado desta verificação deve ser utilizado antes da leitura do vetor. Quando a ajuda é solicitada, o programa chama \texttt{mostrar\_ajuda} e termina sem pedir os doze valores. Esta separação mantém a verificação do argumento independente da apresentação da informação.
+
+\section{Procedimento de Instalação}
+
+O projeto deve ser compilado depois de todos os módulos e do ficheiro \texttt{main-team-5.c} estarem integrados. Quando o \texttt{Makefile} final estiver configurado, a compilação poderá ser iniciada na diretoria do projeto através do comando \texttt{make}. Em alternativa, a compilação manual do programa, considerando os dois ficheiros de implementação e a utilização da biblioteca matemática no módulo que calcula cossenos, pode ser efetuada com o seguinte comando:
+
+\begin{lstlisting}[language=bash]
+gcc -std=c99 -Wall -Wextra -Wpedantic \
+    main-team-5.c functions-team-5.c -lm -o programa
+\end{lstlisting}
+
+Depois da compilação, o programa é iniciado com \texttt{./programa}. Para consultar diretamente a ajuda, sem iniciar a leitura dos dados, utiliza-se \texttt{./programa --help}. O identificador \texttt{lpG5FC2Clp} foi incluído no código-fonte e neste relatório, conforme indicado na proposta de trabalho.
+
+\section{Conclusão}
+
+As funcionalidades descritas permitem calcular o produto dos elementos do vetor, selecionar os valores em posições múltiplas de três e disponibilizar informação de ajuda tanto no menu interativo como através da linha de comandos. A separação destas operações em funções próprias facilita a sua integração no programa principal e permite testar cada comportamento de forma independente.
+
+A implementação utiliza apenas recursos da biblioteca padrão de C para as operações aqui descritas e mantém as interfaces declaradas no ficheiro de cabeçalho do projeto. A integração final depende da chamada destas funções a partir do menu e da função principal, em conjunto com os restantes módulos desenvolvidos para o trabalho.
