@@ -20,6 +20,12 @@ Para apresentar a ajuda sem iniciar a leitura dos vetores:
 ./programa --help
 ```
 
+## Executar os testes
+
+```sh
+make test
+```
+
 ## Limpar os ficheiros gerados
 
 ```sh
