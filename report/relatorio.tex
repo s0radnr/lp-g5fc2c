@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  showstringspaces=false,
+  tabsize=4
+}
+
+\title{Projeto de Grupo G5FC2C\\\large Laboratórios de Programação}
+\author{Relatório técnico}
+\date{11 de dezembro de 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Objetivo}
+
+O objetivo do projeto é desenvolver um programa em linguagem C que leia do utilizador um vetor com 12 números inteiros, compreendidos entre $-7$ e $22$, valide os valores introduzidos e disponibilize um menu de operações sobre esses dados. A proposta exige ainda a inclusão do identificador \texttt{lpG5FC2Clp} no código-fonte e no relatório.
+
+\section{Organização do programa}
+
+O programa está dividido em três ficheiros principais:
+
+\begin{itemize}[nosep]
+  \item \texttt{main-team-5.c}: contém a função \texttt{main}, a leitura e validação dos dados, o menu e a apresentação dos resultados;
+  \item \texttt{functions-team-5.c}: contém as implementações das operações sobre vetores e matrizes;
+  \item \texttt{functions-team-5.h}: contém as constantes e os protótipos das funções partilhadas.
+\end{itemize}
+
+A compilação é automatizada através de um \texttt{Makefile}. O programa usa a biblioteca matemática padrão para calcular os cossenos e o processo de compilação liga a biblioteca \texttt{libm}.
+
+\section{Leitura e validação}
+
+São lidos exatamente 12 valores inteiros. Cada valor é convertido com \texttt{strtol} e só é aceite quando a linha contém um inteiro válido, sem caracteres adicionais, e o valor pertence ao intervalo permitido:
+
+\[
+-7 \leq x \leq 22.
+\]
+
+Uma entrada inválida é rejeitada e o programa volta a pedir o valor correspondente. A leitura é feita linha a linha, evitando aceitar silenciosamente texto que não represente um único inteiro.
+
+\section{Funcionalidades mínimas}
+
+As seis funcionalidades mínimas são apresentadas no menu pela ordem da proposta de trabalho.
+
+\begin{enumerate}
+  \item \textbf{Cosseno da segunda metade:} calcula o cosseno dos seis últimos elementos do vetor, considerando os valores em radianos, como definido pela função \texttt{cos} da biblioteca matemática de C.
+  \item \textbf{Produto dos elementos:} multiplica os 12 elementos e devolve o resultado num tipo \texttt{long long}.
+  \item \textbf{Ordenação decrescente:} cria uma cópia do vetor e ordena-a por ordem decrescente, sem alterar o vetor original.
+  \item \textbf{Posições múltiplas de três:} devolve os valores nas posições 3, 6, 9 e 12, considerando a primeira posição como posição 1.
+  \item \textbf{Elemento aleatório:} seleciona um índice do vetor através do gerador pseudoaleatório de C, inicializado no início de cada execução.
+  \item \textbf{Matriz $2\times 12$:} constrói uma matriz cuja primeira linha contém o vetor original e cuja segunda linha contém o quádruplo de cada elemento correspondente.
+\end{enumerate}
+
+\section{Funcionalidades adicionais}
+
+O menu inclui também as funcionalidades da versão mais elaborada:
+
+\begin{itemize}
+  \item leitura de um segundo vetor e cálculo do produto interno dos dois vetores;
+  \item cálculo do máximo divisor comum (MDC) de cada par de elementos consecutivos, através do algoritmo de Euclides;
+  \item ordenação crescente do vetor e construção da matriz $12\times 12$;
+  \item cálculo do determinante da matriz através de eliminação de Gauss com escolha parcial do pivô;
+  \item apresentação de uma página de ajuda através da opção 7 e através do argumento de linha de comandos \texttt{--help}.
+\end{itemize}
+
+Na matriz da versão elaborada, cada elemento é construído segundo
+
+\[
+  a_{ij}=v_i\,s_j,
+\]
+
+em que $v$ é o vetor original e $s$ é o mesmo vetor ordenado por ordem crescente. Consequentemente, cada linha da matriz é um múltiplo da mesma linha $s$. O posto da matriz é, no máximo, 1. Como a matriz tem dimensão $12\times12$, o seu determinante é matematicamente nulo. O programa calcula esse determinante numericamente e apresenta zero, salvo possíveis diferenças de arredondamento inferiores à tolerância usada no algoritmo.
+
+\section{Compilação e execução}
+
+A compilação é efetuada na diretoria do projeto com:
+
+\begin{lstlisting}[language=bash]
+make
+\end{lstlisting}
+
+A execução normal é iniciada com:
+
+\begin{lstlisting}[language=bash]
+./programa
+\end{lstlisting}
+
+A ajuda pode ser consultada sem iniciar a leitura do vetor:
+
+\begin{lstlisting}[language=bash]
+./programa --help
+\end{lstlisting}
+
+Para executar os testes automáticos:
+
+\begin{lstlisting}[language=bash]
+make test
+\end{lstlisting}
+
+Para remover os ficheiros objeto e o executável:
+
+\begin{lstlisting}[language=bash]
+make clean
+\end{lstlisting}
+
+\section{Testes realizados}
+
+Foram realizados testes automatizados às funções e testes de execução ao programa completo. Os testes das funções verificam, entre outros casos, o produto do vetor de 1 a 12, a ordenação, a seleção das posições múltiplas de três, a construção da matriz $2\times12$, o produto interno, os MDC consecutivos, a matriz $12\times12$ e o respetivo determinante.
+
+Foram ainda verificados:
+
+\begin{itemize}[nosep]
+  \item compilação com as opções \texttt{-Wall -Wextra -Wpedantic -std=c99};
+  \item apresentação da ajuda com \texttt{--help};
+  \item rejeição de argumentos de linha de comandos desconhecidos;
+  \item rejeição de valores fora do intervalo permitido;
+  \item execução das opções do menu e encerramento normal do programa.
+\end{itemize}
+
+No vetor de teste $[1,2,\ldots,12]$, o produto dos elementos é $479001600$ e os valores nas posições múltiplas de três são $[3,6,9,12]$. Estes resultados foram confirmados pelos testes automatizados.
+
+\end{document}
