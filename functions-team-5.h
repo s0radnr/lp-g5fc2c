@@ -42,4 +42,24 @@ void mostrar_ajuda(void);
  */
 int verificar_argumento_ajuda(int argc, char *argv[]);
 
+/* Funções do Lucas */
+
+/**
+ * @brief Ordena um vetor por ordem decrescente utilizando Bubble Sort
+ * @param vetor Vetor original que contém os valores inteiros.
+ * @param tamanho Numero de elementos do vetor.
+ * @param resultado Vetor separado onde sao guardados os valores ordenados.
+ * @note O vetor original nao e alterado.
+ */
+void ordenar_vetor_decrescente(const int vetor[], int tamanho, int resultado[]);
+
+/**
+ * @brief Seleciona um elemento aleatorio do vetor.
+ * @param vetor Vetor original de mumeros inteiros.
+ * @param tamanho Numero de elementos do vetor.
+ * @pre O tamanho do vetor deve ser superior a zero.
+ * @return Valor do elemento selecionado aleatoriamente. 
+ */
+int obter_elemento_aleatorio(const int vetor[], int tamanho);
+
 #endif
