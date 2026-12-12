@@ -1,60 +1,128 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 #include "functions-team-5.h"
 
-#define TAMANHO_VETOR 12
+/* Identificador exigido na proposta: lpG5FC2Clp. */
 
-long long calcular_produto_vetor(const int vetor[], int tamanho){
+/* Funcoes da responsabilidade do Henrique */
 
-long long produto = 1;
-int i;
-    for (i = 0; i < tamanho; i++){
+long long calcular_produto_vetor(const int vetor[], int tamanho)
+{
+    long long produto = 1;
+    int i;
 
-    produto = vetor[i] * produto;
-    
-
+    if (vetor == NULL || tamanho <= 0) {
+        return 0;
     }
 
-
-
-
-
-
+    for (i = 0; i < tamanho; i++) {
+        produto *= vetor[i];
+    }
 
     return produto;
 }
 
+int obter_valores_posicoes_multiplas_tres(
+    const int vetor[],
+    int tamanho,
+    int resultado[])
+{
+    int quantidade = 0;
+    int i;
 
-// Funções do Vasco //
+    if (vetor == NULL || resultado == NULL || tamanho <= 0) {
+        return 0;
+    }
 
-// Cálculo do maior divisor comum (MDC) entre dois numeros inteiros
+    /* As posicoes do enunciado comecam em 1: 3, 6, 9, 12, ... */
+    for (i = 2; i < tamanho; i += 3) {
+        resultado[quantidade] = vetor[i];
+        quantidade++;
+    }
 
-int MDC2numeros(int a, int b){
-	a = abs(a);
-	b = abs(b);
-	while (b != 0){
-		int resto = a % b;
-		a = b;
-		b = resto;
-	}
-	return a;
+    return quantidade;
 }
 
-// Cálculo e apresentação do MDC de cada par de elementos consecutivos do vetor
+void mostrar_ajuda(void)
+{
+    printf("\n========== AJUDA DO PROGRAMA ==========\n");
+    printf("O programa le %d numeros inteiros entre %d e %d.\n",
+           TAMANHO_VETOR, VALOR_MINIMO, VALOR_MAXIMO);
 
-void calcularMDCseguidos(const int V[], int tamanho){
-	for (int i = 0; i < tamanho - 1; i++){
-		int resultado = MDC2numeros(V[i], V[i+1]);
-		printf("MDC(%d, %d) = %d\n", V[i], V[i+1], resultado);
-	}
+    printf("\nFuncionalidades minimas:\n");
+    printf(" 1 - Calcular o coseno da segunda metade do vetor (radianos).\n");
+    printf(" 2 - Calcular o produto de todos os elementos do vetor.\n");
+    printf(" 3 - Devolver o vetor ordenado por ordem decrescente.\n");
+    printf(" 4 - Devolver os valores nas posicoes multiplas de tres (3, 6, 9, 12).\n");
+    printf(" 5 - Devolver um elemento aleatorio do vetor.\n");
+    printf(" 6 - Construir uma matriz 2x12 com o vetor e o seu quadruplo.\n");
+
+    printf("\nFuncionalidades adicionais:\n");
+    printf(" 7 - Apresentar esta ajuda.\n");
+    printf(" 8 - Ler um segundo vetor e calcular o produto interno.\n");
+    printf(" 9 - Calcular o MDC de cada par de elementos consecutivos.\n");
+    printf("10 - Construir a matriz 12x12 indicada na proposta.\n");
+    printf("11 - Calcular o determinante da matriz 12x12.\n");
+
+    printf("\nAjuda na linha de comandos: ./programa --help\n");
+    printf("=======================================\n\n");
 }
 
-// Cálculo do cosseno de cada elemento da segunda metade do vetor
+int verificar_argumento_ajuda(int argc, char *argv[])
+{
+    int i;
 
-void calcularCos2aMetade(const int V[], int tamanho){
-	int inicio = tamanho / 2;
-	for (int i = inicio; i < tamanho; i++){
-		printf("cos(%d) = %.6f\n", V[i], cos((double) V[i]));
-	}
+    if (argc <= 1 || argv == NULL) {
+        return 0;
+    }
+
+    for (i = 1; i < argc; i++) {
+        if (argv[i] != NULL && strcmp(argv[i], "--help") == 0) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+
+/* Funcoes da responsabilidade do Vasco */
+
+/* Calculo do maior divisor comum (MDC) entre dois numeros inteiros */
+
+int MDC2numeros(int a, int b)
+{
+    a = abs(a);
+    b = abs(b);
+
+    while (b != 0) {
+        int resto = a % b;
+        a = b;
+        b = resto;
+    }
+
+    return a;
+}
+
+/* Calculo e apresentacao do MDC de cada par de elementos consecutivos */
+
+void calcularMDCseguidos(const int V[], int tamanho)
+{
+    for (int i = 0; i < tamanho - 1; i++) {
+        int resultado = MDC2numeros(V[i], V[i + 1]);
+        printf("MDC(%d, %d) = %d\n", V[i], V[i + 1], resultado);
+    }
+}
+
+/* Calculo do cosseno de cada elemento da segunda metade do vetor */
+
+void calcularCos2aMetade(const int V[], int tamanho)
+{
+    int inicio = tamanho / 2;
+
+    for (int i = inicio; i < tamanho; i++) {
+        printf("cos(%d) = %.6f\n", V[i], cos((double) V[i]));
+    }
 }
