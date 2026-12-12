@@ -58,3 +58,26 @@ void calcularCos2aMetade(const int V[], int tamanho){
 		printf("cos(%d) = %.6f\n", V[i], cos((double) V[i]));
 	}
 }
+
+
+void Matriz2x12 (const int vetor[],int tamanho,int matriz[][12]){
+     int i;
+     for (i=0;i < tamanho;i++)
+     {
+     
+     matriz[0][i] = vetor[i];
+		matriz[1][i] = vetor[i] * 4;
+      }
+}
+
+int ProdutoInterno(const int v1[],const int v2[],int tamanho){
+    int soma=0;
+    int i;
+    	for (int i =0; i < tamanho; i++)
+        {
+            soma= soma+v1[i]*v2[i];
+        }
+        return soma;
+}
+            
+    
