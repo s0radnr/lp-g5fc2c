@@ -59,5 +59,21 @@ void ordenar_vetor_decrescente(
 
 int obter_elemento_aleatorio(const int vetor[], int tamanho);
 
+/* Funcoes da responsabilidade do Diogo */
 
+void ordenarCrescente(const int origem[], int destino[]);
+
+void calcularMatrizProduto(
+    const int vetorInicial[],
+    const int vetorOrdenado[],
+    double matriz[TAMANHO_VETOR][TAMANHO_VETOR]
+);
+
+void imprimirMatriz(
+    double matriz[TAMANHO_VETOR][TAMANHO_VETOR]
+);
+
+double calcularDeterminante(
+    double matriz[TAMANHO_VETOR][TAMANHO_VETOR]
+);
 #endif
