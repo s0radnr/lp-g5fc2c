@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <math.h>
+#include "functions-team-5.h"
 
-#define TAM 12
+#define TAM TAMANHO_VETOR
 
 // Função auxiliar para ordenar uma cópia do vetor por ordem crescente
 void ordenarCrescente(const int origem[], int destino[]) {
