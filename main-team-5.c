@@ -6,218 +6,231 @@
 
 #define LINHA_MAX 128
 
-
+/* Devolve 1 se a linha contem um unico inteiro valido,
+   0 caso contrario, e -1 quando nao ha mais entrada. */
 static int ler_inteiro(long *valor)
 {
     char linha[LINHA_MAX];
     char *fim;
+    int c;
 
-    if (fgets(linha, sizeof linha, stdin) == NULL)
+    if (fgets(linha, sizeof linha, stdin) == NULL) {
         return -1;
-    if (strchr(linha, '\n') == NULL) {        
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
+    }
+
+    if (strchr(linha, '\n') == NULL) {
+        while ((c = getchar()) != '\n' && c != EOF) {
+            /* Descartar o resto da linha demasiado longa. */
+        }
         return 0;
     }
+
     *valor = strtol(linha, &fim, 10);
-    if (fim == linha)
+
+    if (fim == linha) {
         return 0;
-    while (*fim == ' ' || *fim == '\t' || *fim == '\n' || *fim == '\r')
+    }
+
+    while (*fim == ' ' || *fim == '\t' ||
+           *fim == '\n' || *fim == '\r') {
         fim++;
+    }
+
     return *fim == '\0';
 }
 
-
-static int ler_vetor(int v[], int n, const char *nome)
+static int ler_vetor(int vetor[], int tamanho, const char *nome)
 {
+    int i;
+
     printf("Introduza %d numeros inteiros entre %d e %d (%s):\n",
-           n, VALOR_MINIMO, VALOR_MAXIMO, nome);
-    for (int i = 0; i < n; i++) {
+           tamanho, VALOR_MINIMO, VALOR_MAXIMO, nome);
+
+    for (i = 0; i < tamanho; i++) {
         for (;;) {
-            long x;
+            long valor;
+            int resultado;
+
             printf("  %s[%d]: ", nome, i + 1);
-            int r = ler_inteiro(&x);
-            if (r < 0)
+            resultado = ler_inteiro(&valor);
+
+            if (resultado < 0) {
                 return 0;
-            if (r == 1 && x >= VALOR_MINIMO && x <= VALOR_MAXIMO) {
-                v[i] = (int)x;
+            }
+
+            if (resultado == 1 &&
+                valor >= VALOR_MINIMO &&
+                valor <= VALOR_MAXIMO) {
+
+                vetor[i] = (int)valor;
                 break;
             }
+
             printf("  Valor invalido. Tem de ser um inteiro entre %d e %d.\n",
                    VALOR_MINIMO, VALOR_MAXIMO);
         }
     }
+
     return 1;
 }
 
-
-
-static void imprimir_vetor(const char *titulo, const int v[], int n)
+static void imprimir_vetor(const char *titulo,
+                           const int vetor[], int tamanho)
 {
+    int i;
+
     printf("%s[", titulo);
-    for (int i = 0; i < n; i++)
-        printf("%s%d", i ? ", " : "", v[i]);
-    printf("]\n");
-}
 
-static void imprimir_ajuda(void)
-{
-    printf("\n=== AJUDA ===\n"
-           "O programa pede %d inteiros entre %d e %d e guarda-os num vetor.\n"
-           "Depois pode escolher no menu:\n"
-           "  1  - Coseno (radianos) dos elementos da segunda metade do vetor\n"
-           "  2  - Multiplicacao de todos os elementos\n"
-           "  3  - Vetor ordenado por ordem decrescente\n"
-           "  4  - Valores nas posicoes multiplas de tres (3, 6, 9, 12)\n"
-           "  5  - Elemento aleatorio do vetor\n"
-           "  6  - Matriz 2x12 (vetor e respetivo quadruplo)\n"
-           "  7  - mostrar_ajuda()
-           "  8  - Ler novo vetor e calcular o produto interno\n"
-           "  9  - MDC de cada dois numeros seguidos do vetor\n"
-           "  10 - Matriz 12x12 (vetor x vetor ordenado por ordem crescente)\n"
-           "  11 - Determinante da matriz da opcao 10\n"
-           "  0  - Sair\n"
-           "Uso na linha de comandos: ./programa [--help]\n\n",
-          TAMANHO_VETOR, VALOR_MINIMO, VALOR_MAXIMO);
+    for (i = 0; i < tamanho; i++) {
+        printf("%s%d", i == 0 ? "" : ", ", vetor[i]);
+    }
+
+    printf("]\n");
 }
 
 static void imprimir_menu(void)
 {
     printf("\n===== MENU =====\n"
            " 1 - Coseno da segunda metade do vetor\n"
-           " 2 - Multiplicacao de todos os elementos\n"
-           " 3 - Vetor ordenado (decrescente)\n"
+           " 2 - Produto de todos os elementos\n"
+           " 3 - Ordenacao por ordem decrescente\n"
            " 4 - Valores em posicoes multiplas de tres\n"
-           " 5 - Elemento aleatorio\n"
+           " 5 - Elemento aleatorio do vetor\n"
            " 6 - Matriz 2x12 (vetor e quadruplo)\n"
-           " 7 - mostrar_ajuda()
-           " 8 - Produto interno com novo vetor\n"
+           " 7 - Ajuda\n"
+           " 8 - Produto interno com um segundo vetor\n"
            " 9 - MDC de elementos consecutivos\n"
-           "10 - Matriz 12x12 (vetor x vetor crescente)\n"
-           "11 - Determinante da matriz 12x12\n"
+           "10 - Matriz 12x12 (a integrar)\n"
+           "11 - Determinante da matriz 12x12 (a integrar)\n"
            " 0 - Sair\n"
            "Opcao: ");
 }
 
-
-
-static void opcao_coseno(const int v[])
-{
-    double c[TAMANHO_VETOR];
-    int k = cos_segunda_metade(v, TAMANHO_VETOR, c);
-    printf("Coseno da segunda metade:\n");
-    for (int i = 0; i < k; i++)
-        printf("  cos(%d) = %.6f\n", v[TAMANHO_VETOR - k + i], c[i]);
-}
-
-static void opcao_matriz_2xTAMANHO_VETOR(const int v[])
-{
-    int m[2][TAMANHO_VETOR];
-    matriz_2xN(v, TAMANHO_VETOR, m);
-    printf("Matriz 2x%d:\n", TAMANHO_VETOR);
-    for (int i = 0; i < 2; i++) {
-        for (int j = 0; j < TAMANHO_VETOR; j++)
-            printf("%5d", m[i][j]);
-        printf("\n");
-    }
-}
-
-static void opcao_matriz_produto(const int v[], long long m[TAMANHO_VETOR][TAMANHO_VETOR])
-{
-    matriz_produto(v, TAMANHO_VETOR, m);
-    printf("Matriz %dx%d:\n", TAMANHO_VETOR, TAMANHO_VETOR);
-    for (int i = 0; i < TAMANHO_VETOR; i++) {
-        for (int j = 0; j < TAMANHO_VETOR; j++)
-            printf("%6lld", m[i][j]);
-        printf("\n");
-    }
-}
-
 int main(int argc, char *argv[])
 {
-    int v[TAMANHO_VETOR];
-    long long mat[TAMANHO_VETOR][TAMANHO_VETOR];
-    int matriz_calculada = 0;
+    int vetor[TAMANHO_VETOR];
 
-    if (argc > 1 && strcmp(argv[1], "--help") == 0) {
-        imprimir_ajuda();
+    if (verificar_argumento_ajuda(argc, argv)) {
+        mostrar_ajuda();
         return 0;
     }
 
-    srand((unsigned)time(NULL));   
+    /* Inicializar uma vez por execucao para variar a selecao aleatoria. */
+    srand((unsigned)time(NULL));
 
-    if (!ler_vetor(v, TAMANHO_VETOR, "v"))
+    if (!ler_vetor(vetor, TAMANHO_VETOR, "v")) {
         return 1;
+    }
 
     for (;;) {
-        long op;
+        long opcao;
+        int leitura;
+
         imprimir_menu();
-        int r = ler_inteiro(&op);
-        if (r < 0)
+        leitura = ler_inteiro(&opcao);
+
+        if (leitura < 0) {
             break;
-        if (r == 0) {
+        }
+
+        if (leitura == 0) {
             printf("Opcao invalida.\n");
             continue;
         }
 
-        switch (op) {
-        case 1:
-            opcao_coseno(v);
-            break;
-        case 2:
-            printf("Produto de todos os elementos: %lld\n", calcular_produto_vetor(v, TAMANHO_VETOR));
-            break;
-        case 3: {
-            int o[TAMANHO_VETOR];
-            ordenar_decrescente(v, TAMANHO_VETOR, o);
-            imprimir_vetor("Vetor decrescente: ", o, TAMANHO_VETOR);
-            break;
-        }
-        case 4: {
-            int o[TAMANHO_VETOR];
-            int k = obter_valores_posicoes_multiplas_tres(v, TAMANHO_VETOR, o);
-            imprimir_vetor("Posicoes multiplas de 3: ", o, k);
-            break;
-        }
-        case 5:
-            printf("Elemento aleatorio: %d\n", elemento_aleatorio(v, TAMANHO_VETOR));
-            break;
-        case 6:
-            opcao_matriz_2xTAMANHO_VETOR(v);
-            break;
-        case 7:
-            imprimir_ajuda();
-            break;
-        case 8: {
-            int w[TAMANHO_VETOR];
-            if (!ler_vetor(w, TAMANHO_VETOR, "w"))
+        switch (opcao) {
+
+            case 1:
+                calcularCos2aMetade(vetor, TAMANHO_VETOR);
+                break;
+
+            case 2:
+                printf("Produto de todos os elementos: %lld\n",
+                       calcular_produto_vetor(vetor, TAMANHO_VETOR));
+                break;
+
+            case 3: {
+                int ordenado[TAMANHO_VETOR];
+
+                ordenar_vetor_decrescente(
+                    vetor, TAMANHO_VETOR, ordenado);
+
+                imprimir_vetor("Vetor decrescente: ",
+                               ordenado, TAMANHO_VETOR);
+                break;
+            }
+
+            case 4: {
+                int selecionados[TAMANHO_VETOR];
+
+                int quantidade =
+                    obter_valores_posicoes_multiplas_tres(
+                        vetor, TAMANHO_VETOR, selecionados);
+
+                imprimir_vetor("Posicoes multiplas de 3: ",
+                               selecionados, quantidade);
+                break;
+            }
+
+            case 5:
+                printf("Elemento aleatorio: %d\n",
+                       obter_elemento_aleatorio(
+                           vetor, TAMANHO_VETOR));
+                break;
+
+            case 6: {
+                int matriz[2][TAMANHO_VETOR];
+                int i, j;
+
+                Matriz2x12(vetor, TAMANHO_VETOR, matriz);
+
+                printf("Matriz 2x%d:\n", TAMANHO_VETOR);
+
+                for (i = 0; i < 2; i++) {
+                    for (j = 0; j < TAMANHO_VETOR; j++) {
+                        printf("%5d", matriz[i][j]);
+                    }
+                    printf("\n");
+                }
+                break;
+            }
+
+            case 7:
+                mostrar_ajuda();
+                break;
+
+            case 8: {
+                int segundo_vetor[TAMANHO_VETOR];
+
+                if (!ler_vetor(segundo_vetor,
+                               TAMANHO_VETOR, "w")) {
+                    return 1;
+                }
+
+                printf("Produto interno: %d\n",
+                       ProdutoInterno(
+                           vetor, segundo_vetor, TAMANHO_VETOR));
+                break;
+            }
+
+            case 9:
+                calcularMDCseguidos(vetor, TAMANHO_VETOR);
+                break;
+
+            case 10:
+            case 11:
+                printf("Esta funcionalidade sera disponibilizada "
+                       "apos a integracao do modulo da matriz 12x12.\n");
+                break;
+
+            case 0:
+                printf("Adeus!\n");
                 return 0;
-            printf("Produto interno: %lld\n", produto_interno(v, w, TAMANHO_VETOR));
-            break;
-        }
-        case 9: {
-            int o[TAMANHO_VETOR];
-            mdc_consecutivos(v, TAMANHO_VETOR, o);
-            imprimir_vetor("MDC de pares consecutivos: ", o, TAMANHO_VETOR - 1);
-            break;
-        }
-        case 10:
-            opcao_matriz_produto(v, mat);
-            matriz_calculada = 1;
-            break;
-        case 11:
-            if (!matriz_calculada)
-                matriz_produto(v, TAMANHO_VETOR, mat);
-            matriz_calculada = 1;
-            printf("Determinante da matriz %dx%d: %.6g\n", TAMANHO_VETOR, TAMANHO_VETOR, determinante(mat, TAMANHO_VETOR));
-            break;
-        case 0:
-            printf("Adeus!\n");
-            return 0;
-        default:
-            printf("Opcao invalida.\n");
+
+            default:
+                printf("Opcao invalida.\n");
         }
     }
+
     return 0;
 }
