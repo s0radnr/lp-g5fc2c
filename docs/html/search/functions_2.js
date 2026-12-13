@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['obter_5fvalores_5fposicoes_5fmultiplas_5ftres_0',['obter_valores_posicoes_multiplas_tres',['../functions-team-5_8h.html#a7f3304acf554f5072e2a7e3de7791e2e',1,'functions-team-5.h']]]
+  ['main_0',['main',['../main-team-5_8c.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main-team-5.c']]],
+  ['matriz2x12_1',['matriz2x12',['../functions-team-5_8c.html#a63ae5db3a22f28e9cf40d623d5dbee46',1,'Matriz2x12(const int vetor[], int tamanho, int matriz[][TAMANHO_VETOR]):&#160;functions-team-5.c'],['../functions-team-5_8h.html#a63ae5db3a22f28e9cf40d623d5dbee46',1,'Matriz2x12(const int vetor[], int tamanho, int matriz[][TAMANHO_VETOR]):&#160;functions-team-5.c']]],
+  ['mdc2numeros_2',['mdc2numeros',['../functions-team-5_8c.html#a8a8c71028e98c8e79e147e3c62d6dd45',1,'MDC2numeros(int a, int b):&#160;functions-team-5.c'],['../functions-team-5_8h.html#a8a8c71028e98c8e79e147e3c62d6dd45',1,'MDC2numeros(int a, int b):&#160;functions-team-5.c']]],
+  ['mostrar_5fajuda_3',['mostrar_ajuda',['../functions-team-5_8c.html#a8eada7d0b561f9c0515223bf928bceaa',1,'mostrar_ajuda(void):&#160;functions-team-5.c'],['../functions-team-5_8h.html#a8eada7d0b561f9c0515223bf928bceaa',1,'mostrar_ajuda(void):&#160;functions-team-5.c']]]
 ];
