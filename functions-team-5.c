@@ -164,3 +164,28 @@ int obter_elemento_aleatorio(const int vetor[], int tamanho)
 
     return vetor[posicao];
 }
+
+
+/* Funcoes da responsabilidade do Afonso */
+
+void Matriz2x12(const int vetor[], int tamanho, int matriz[][TAMANHO_VETOR])
+{
+    int i;
+
+    for (i = 0; i < tamanho; i++) {
+        matriz[0][i] = vetor[i];
+        matriz[1][i] = vetor[i] * 4;
+    }
+}
+
+int ProdutoInterno(const int v1[], const int v2[], int tamanho)
+{
+    int soma = 0;
+    int i;
+
+    for (i = 0; i < tamanho; i++) {
+        soma = soma + v1[i] * v2[i];
+    }
+
+    return soma;
+}
