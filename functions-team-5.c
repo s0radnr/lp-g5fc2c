@@ -6,6 +6,7 @@
 
 /* Identificador exigido na proposta: lpG5FC2Clp. */
 
+
 /* Funcoes da responsabilidade do Henrique */
 
 long long calcular_produto_vetor(const int vetor[], int tamanho)
@@ -36,7 +37,6 @@ int obter_valores_posicoes_multiplas_tres(
         return 0;
     }
 
-    /* As posicoes do enunciado comecam em 1: 3, 6, 9, 12, ... */
     for (i = 2; i < tamanho; i += 3) {
         resultado[quantidade] = vetor[i];
         quantidade++;
@@ -90,8 +90,6 @@ int verificar_argumento_ajuda(int argc, char *argv[])
 
 /* Funcoes da responsabilidade do Vasco */
 
-/* Calculo do maior divisor comum (MDC) entre dois numeros inteiros */
-
 int MDC2numeros(int a, int b)
 {
     a = abs(a);
@@ -106,8 +104,6 @@ int MDC2numeros(int a, int b)
     return a;
 }
 
-/* Calculo e apresentacao do MDC de cada par de elementos consecutivos */
-
 void calcularMDCseguidos(const int V[], int tamanho)
 {
     for (int i = 0; i < tamanho - 1; i++) {
@@ -116,8 +112,6 @@ void calcularMDCseguidos(const int V[], int tamanho)
     }
 }
 
-/* Calculo do cosseno de cada elemento da segunda metade do vetor */
-
 void calcularCos2aMetade(const int V[], int tamanho)
 {
     int inicio = tamanho / 2;
@@ -125,4 +119,48 @@ void calcularCos2aMetade(const int V[], int tamanho)
     for (int i = inicio; i < tamanho; i++) {
         printf("cos(%d) = %.6f\n", V[i], cos((double) V[i]));
     }
+}
+
+
+/* Funcoes da responsabilidade do Lucas */
+
+void ordenar_vetor_decrescente(
+    const int vetor[],
+    int tamanho,
+    int resultado[])
+{
+    int i, j, temp;
+
+    if (vetor == NULL || resultado == NULL || tamanho <= 0) {
+        return;
+    }
+
+    /* Copiar os elementos do vetor original */
+    for (i = 0; i < tamanho; i++) {
+        resultado[i] = vetor[i];
+    }
+
+    /* Ordenar por ordem decrescente usando Bubble Sort */
+    for (i = 0; i < tamanho - 1; i++) {
+        for (j = 0; j < tamanho - 1 - i; j++) {
+            if (resultado[j] < resultado[j + 1]) {
+                temp = resultado[j];
+                resultado[j] = resultado[j + 1];
+                resultado[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int obter_elemento_aleatorio(const int vetor[], int tamanho)
+{
+    int posicao;
+
+    if (vetor == NULL || tamanho <= 0) {
+        return 0;
+    }
+
+    posicao = rand() % tamanho;
+
+    return vetor[posicao];
 }

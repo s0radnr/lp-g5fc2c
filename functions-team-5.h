@@ -31,4 +31,15 @@ void calcularMDCseguidos(const int V[], int tamanho);
 void calcularCos2aMetade(const int V[], int tamanho);
 
 
+/* Funcoes da responsabilidade do Lucas */
+
+void ordenar_vetor_decrescente(
+    const int vetor[],
+    int tamanho,
+    int resultado[]
+);
+
+int obter_elemento_aleatorio(const int vetor[], int tamanho);
+
+
 #endif
