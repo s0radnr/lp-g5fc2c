@@ -100,8 +100,8 @@ static void imprimir_menu(void)
            " 7 - Ajuda\n"
            " 8 - Produto interno com um segundo vetor\n"
            " 9 - MDC de elementos consecutivos\n"
-           "10 - Matriz 12x12 (a integrar)\n"
-           "11 - Determinante da matriz 12x12 (a integrar)\n"
+           "10 - Matriz 12x12\n"
+           "11 - Determinante da matriz 12x12\n"
            " 0 - Sair\n"
            "Opcao: ");
 }
@@ -217,12 +217,34 @@ int main(int argc, char *argv[])
                 calcularMDCseguidos(vetor, TAMANHO_VETOR);
                 break;
 
-            case 10:
-            case 11:
-                printf("Esta funcionalidade sera disponibilizada "
-                       "apos a integracao do modulo da matriz 12x12.\n");
-                break;
+           case 10: {
+    int vetorOrdenado[TAMANHO_VETOR];
+    double matriz[TAMANHO_VETOR][TAMANHO_VETOR];
 
+    ordenarCrescente(vetor, vetorOrdenado);
+
+    calcularMatrizProduto(
+        vetor, vetorOrdenado, matriz
+    );
+
+    imprimirMatriz(matriz);
+    break;
+}
+
+case 11: {
+    int vetorOrdenado[TAMANHO_VETOR];
+    double matriz[TAMANHO_VETOR][TAMANHO_VETOR];
+
+    ordenarCrescente(vetor, vetorOrdenado);
+
+    calcularMatrizProduto(
+        vetor, vetorOrdenado, matriz
+    );
+
+    printf("Determinante da matriz: %.6f\n",
+           calcularDeterminante(matriz));
+    break;
+}
             case 0:
                 printf("Adeus!\n");
                 return 0;
